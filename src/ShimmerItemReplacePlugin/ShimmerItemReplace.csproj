@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>ShimmerItemReplace</AssemblyName>
+    <RootNamespace>ShimmerItemReplace</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <DebugType>portable</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TShockLibs Condition="'$(TShockLibs)' == ''">$(MSBuildThisFileDirectory)..\..\libs1458</TShockLibs>
+    <ServerPluginsDir Condition="'$(ServerPluginsDir)' == ''">$(MSBuildThisFileDirectory)..\..\server1458\ServerPlugins</ServerPluginsDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="TShockAPI">
+      <HintPath>$(TShockLibs)/TShockAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TerrariaServer">
+      <HintPath>$(TShockLibs)/TerrariaServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OTAPI">
+      <HintPath>$(TShockLibs)/OTAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(TShockLibs)/Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoMod.RuntimeDetour">
+      <HintPath>$(ServerPluginsDir)/MonoMod.RuntimeDetour.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="DeployPlugin" AfterTargets="Build" Condition="'$(DeployPlugin)' != 'false' and Exists('$(ServerPluginsDir)')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ServerPluginsDir)" ContinueOnError="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ServerPluginsDir)" ContinueOnError="true" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+  </Target>
+</Project>
